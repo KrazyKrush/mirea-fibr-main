@@ -7,7 +7,7 @@ app.use(express.json());
 const goods = [
     {
         id: 1,
-        name: "Проходка на остров",
+        name: "Добро пожаловать!",
         price: 1000,
     },
 ];
@@ -24,7 +24,7 @@ app.get("/goods/:id", (req, res) => {
     if (good) {
         res.json(good);
     } else {
-        res.status(404).json({ error: "Товар не найден" });
+        res.status(404).json({ error: "Посещение недоступно" });
     }
 });
 
@@ -32,7 +32,7 @@ app.get("/goods/:id", (req, res) => {
 app.post("/goods", (req, res) => {
     const { name, price } = req.body;
     if (!name || !price) {
-        return res.status(400).json({ error: "Имя и цена обязательны" });
+        return res.status(400).json({ error: "Имя и паспорт обязательны" });
     }
 
     const newGood = {
@@ -55,7 +55,7 @@ app.put("/goods/:id", (req, res) => {
         if (price) good.price = price;
         res.json(good);
     } else {
-        res.status(404).json({ error: "Товар не найден" });
+        res.status(404).json({ error: "Посещение недоступно" });
     }
 });
 
@@ -66,9 +66,9 @@ app.delete("/goods/:id", (req, res) => {
 
     if (index !== -1) {
         goods.splice(index, 1);
-        res.json({ message: "Товар удален" });
+        res.json({ message: "Посещение удалено" });
     } else {
-        res.status(404).json({ error: "Товар не найден" });
+        res.status(404).json({ error: "Посещение недоступно" });
     }
 });
 
